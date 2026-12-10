@@ -4,7 +4,7 @@ Convert files from the Finder right-click menu. Select one or more files, choose
 **Quick Actions → Convert File**, pick a format, and the converted files appear
 next to the originals.
 
-[![CI](https://github.com/Coderchintu/mac-file-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/Coderchintu/mac-file-converter/actions/workflows/ci.yml)
+[![CI](https://github.com/RohitKumar840/mac-file-converter/actions/workflows/ci.yml/badge.svg)](https://github.com/RohitKumar840/mac-file-converter/actions/workflows/ci.yml)
 ![macOS](https://img.shields.io/badge/platform-macOS-lightgrey)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -67,7 +67,7 @@ Finder ─► Quick Action ("Convert File.workflow")
 Open **Terminal** and run:
 
 ```bash
-git clone https://github.com/Coderchintu/mac-file-converter.git
+git clone https://github.com/RohitKumar840/mac-file-converter.git
 cd mac-file-converter
 bash install.sh
 ```
