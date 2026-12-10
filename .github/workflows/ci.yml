@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zsh
+        run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Check shell scripts
+        run: |
+          shellcheck install.sh uninstall.sh scripts/build_workflow.sh
+          zsh -n src/convert.sh
+          zsh -n tests/smoke_test.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: |
+          pip install -r requirements.txt
+          python -m py_compile src/make_pptx.py
+          python -m unittest discover tests -v
+
+  macos-conversions:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ImageMagick and Poppler
+        run: brew install imagemagick poppler
+      - name: Set up python-pptx
+        run: |
+          python3 -m venv src/venv
+          src/venv/bin/pip install -r requirements.txt
+      - name: Check the Quick Action bundle
+        run: |
+          bash scripts/build_workflow.sh "$RUNNER_TEMP/Convert File.workflow" '$HOME/Library/Application Support/FileConverter/convert.sh'
+          plutil -lint "$RUNNER_TEMP/Convert File.workflow/Contents/Info.plist" "$RUNNER_TEMP/Convert File.workflow/Contents/document.wflow"
+      - name: End-to-end conversions
+        run: zsh tests/smoke_test.sh
