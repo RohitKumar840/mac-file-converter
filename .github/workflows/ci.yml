@@ -40,4 +40,4 @@ jobs:
           bash scripts/build_workflow.sh "$RUNNER_TEMP/Convert File.workflow" '$HOME/Library/Application Support/FileConverter/convert.sh'
           plutil -lint "$RUNNER_TEMP/Convert File.workflow/Contents/Info.plist" "$RUNNER_TEMP/Convert File.workflow/Contents/document.wflow"
       - name: End-to-end conversions
-        run: zsh tests/smoke_test.sh
+        run: chmod +x src/convert.sh src/make_pptx.py && zsh tests/smoke_test.sh
